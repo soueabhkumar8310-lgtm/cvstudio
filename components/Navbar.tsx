@@ -32,13 +32,13 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-3 md:flex">
           <a
-            href="#"
+            href="/dashboard"
             className="text-sm font-medium text-zinc-700 transition-colors hover:text-zinc-900"
           >
             Sign in
           </a>
           <a
-            href="#"
+            href="/dashboard"
             className="rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-700"
           >
             Get Started
@@ -75,11 +75,11 @@ export default function Navbar() {
               </a>
             ))}
             <hr className="border-zinc-200" />
-            <a href="#" className="text-sm font-medium text-zinc-700">
+            <a href="/dashboard" className="text-sm font-medium text-zinc-700">
               Sign in
             </a>
             <a
-              href="#"
+              href="/dashboard"
               className="inline-flex w-fit rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white"
             >
               Get Started

@@ -1,3 +1,17 @@
+'use client'
+
+import { motion } from 'framer-motion'
+
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08 } },
+}
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.4 } },
+}
+
 const posts = [
   {
     tag: 'Resume Experts',
@@ -40,43 +54,28 @@ const posts = [
 export default function BlogSection() {
   return (
     <section className="bg-zinc-50 px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <p className="text-center text-sm font-semibold uppercase tracking-widest text-zinc-500">
+      <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-50px' }} className="mx-auto max-w-7xl">
+        <motion.p variants={fadeUp} className="text-center text-sm font-semibold uppercase tracking-widest text-zinc-500">
           from our blog
-        </p>
+        </motion.p>
 
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <motion.div variants={fadeUp} className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post, i) => (
-            <a
-              key={i}
-              href="#"
-              className="group flex flex-col rounded-xl border border-zinc-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
-            >
-              <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600">
-                {post.tag}
-              </span>
-              <h3 className="mt-2 text-base font-semibold leading-snug text-zinc-900 group-hover:underline">
-                {post.title}
-              </h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600">
-                {post.desc}
-              </p>
-              <span className="mt-4 text-sm font-medium text-zinc-900 group-hover:underline">
-                Read More
-              </span>
+            <a key={i} href="#" className="group flex flex-col rounded-xl border border-zinc-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+              <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600">{post.tag}</span>
+              <h3 className="mt-2 text-base font-semibold leading-snug text-zinc-900 group-hover:underline">{post.title}</h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600">{post.desc}</p>
+              <span className="mt-4 text-sm font-medium text-zinc-900 group-hover:underline">Read More</span>
             </a>
           ))}
-        </div>
+        </motion.div>
 
-        <div className="mt-10 text-center">
-          <a
-            href="#"
-            className="inline-flex rounded-full border border-zinc-300 px-6 py-3 text-sm font-semibold text-zinc-800 transition-colors hover:bg-zinc-100"
-          >
+        <motion.div variants={fadeUp} className="mt-10 text-center">
+          <a href="#" className="inline-flex rounded-full border border-zinc-300 px-6 py-3 text-sm font-semibold text-zinc-800 transition-colors hover:bg-zinc-100">
             Read More Posts
           </a>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   )
 }

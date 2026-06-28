@@ -1,6 +1,17 @@
 'use client'
 
 import { useState } from 'react'
+import { motion } from 'framer-motion'
+
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08 } },
+}
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.4 } },
+}
 
 const faqs = [
   {
@@ -25,7 +36,7 @@ const faqs = [
   },
   {
     q: 'Is CV Studio free to use?',
-    a: 'We offer both free and paid plans. The free plan gives you access to basic templates and features.',
+    a: 'CV Studio is completely free to use. All templates and AI features are available without any subscription.',
   },
   {
     q: 'What format can I download my resume in?',
@@ -42,58 +53,41 @@ export default function FaqSection() {
 
   return (
     <section className="bg-white px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-3xl">
-        <h2 className="text-center text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
+      <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-50px' }} className="mx-auto max-w-3xl">
+        <motion.h2 variants={fadeUp} className="text-center text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
           Frequently Asked Questions
-        </h2>
-        <p className="mt-2 text-center text-zinc-600">
+        </motion.h2>
+        <motion.p variants={fadeUp} className="mt-2 text-center text-zinc-600">
           Got questions? We&apos;ve got clear answers to help you get started.
-        </p>
+        </motion.p>
 
-        <div className="mt-10 space-y-2">
+        <motion.div variants={fadeUp} className="mt-10 space-y-2">
           {faqs.map((faq, i) => (
-            <div
-              key={i}
-              className="rounded-xl border border-zinc-200 overflow-hidden"
-            >
+            <div key={i} className="rounded-xl border border-zinc-200 overflow-hidden">
               <button
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
                 className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-50"
               >
                 {faq.q}
-                <svg
-                  className={`h-5 w-5 shrink-0 text-zinc-500 transition-transform ${openIndex === i ? 'rotate-180' : ''}`}
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M19 9l-7 7-7-7"
-                  />
+                <svg className={`h-5 w-5 shrink-0 text-zinc-500 transition-transform ${openIndex === i ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
               {openIndex === i && (
-                <div className="border-t border-zinc-200 px-5 py-4 text-sm leading-relaxed text-zinc-600">
-                  {faq.a}
-                </div>
+                <div className="border-t border-zinc-200 px-5 py-4 text-sm leading-relaxed text-zinc-600">{faq.a}</div>
               )}
             </div>
           ))}
-        </div>
+        </motion.div>
 
-        <div className="mt-8 text-center">
+        <motion.div variants={fadeUp} className="mt-8 text-center">
           <p className="text-sm text-zinc-600">
             Still have questions?{' '}
-            <a href="#" className="font-medium text-zinc-900 underline">
-              Contact us
-            </a>{' '}
+            <a href="#" className="font-medium text-zinc-900 underline">Contact us</a>{' '}
             and we&apos;ll be happy to help you.
           </p>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   )
 }
